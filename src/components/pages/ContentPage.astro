@@ -1,0 +1,328 @@
+---
+import ArchitectureDiagram from '~/components/ArchitectureDiagram.astro';
+import ContactCTA from '~/components/ContactCTA.astro';
+import ServiceGrid from '~/components/ServiceGrid.astro';
+import { copy, pathFor, projects, technologyGroups, type Route } from '~/data/site';
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+const { locale, kind, service } = route;
+const t = copy[locale];
+const de = locale === 'de';
+
+const headings = {
+  services: de ? 'Engineering über Systemgrenzen hinweg.' : 'Engineering across system boundaries.',
+  projects: de ? 'Projekte & Entwicklungen.' : 'Projects & development.',
+  technologies: de ? 'Technologien mit System.' : 'Technology with intent.',
+  about: de ? 'Technik ganzheitlich umsetzen.' : 'Engineering the whole system.',
+  contact: de ? 'Lassen Sie uns über Ihr System sprechen.' : 'Let’s talk about your system.',
+  imprint: de ? 'Impressum' : 'Legal notice',
+  privacy: de ? 'Datenschutz' : 'Privacy policy',
+};
+---
+
+{
+  kind === 'service' && service ? (
+    <>
+      <section class="section border-b" style="border-color:var(--line)">
+        <div class="shell grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+          <>
+            <div>
+              <>
+                <a class="kicker hover:underline" href={pathFor(locale, 'services')}>
+                  02 / {t.services}
+                </a>
+                <h1 class="display !text-[clamp(3rem,7vw,6.4rem)]">{service.title[locale]}</h1>
+                <p class="lede">{service.intro[locale]}</p>
+              </>
+            </div>
+            <div class="surface rounded-xl p-7">
+              <>
+                <p class="font-mono text-xs text-brand-500">OUTCOME</p>
+                <p class="mt-4 text-xl font-medium tracking-[-.02em]">{service.outcome[locale]}</p>
+              </>
+            </div>
+          </>
+        </div>
+      </section>
+      <section class="section">
+        <div class="shell grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <>
+            <div>
+              <>
+                <p class="kicker">Capabilities</p>
+                <h2 class="headline !text-[clamp(2rem,4vw,3.8rem)]">
+                  {de ? 'Was die Leistung abdeckt.' : 'What this service covers.'}
+                </h2>
+              </>
+            </div>
+            <div
+              class="grid gap-px overflow-hidden rounded-xl border bg-[var(--line)]"
+              style="border-color:var(--line)"
+            >
+              {service.capabilities[locale].map((item, index) => (
+                <div class="flex min-h-24 items-center gap-5 bg-[var(--surface)] p-6">
+                  <span class="font-mono text-xs text-brand-500">0{index + 1}</span>
+                  <span class="text-lg font-medium">{item}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        </div>
+      </section>
+      <section class="section border-y bg-[var(--surface-subtle)]" style="border-color:var(--line)">
+        <div class="shell grid gap-12 lg:grid-cols-2 lg:items-center">
+          <>
+            <ArchitectureDiagram {locale} />
+            <div>
+              <>
+                <p class="kicker">Method</p>
+                <h2 class="headline !text-[clamp(2rem,4vw,3.8rem)]">
+                  {de ? 'Konzipieren. Integrieren. Betreiben.' : 'Design. Integrate. Operate.'}
+                </h2>
+                <p class="lede">
+                  {de
+                    ? 'A*E Systems betrachtet Schnittstellen, Fehlerfälle, Sicherheit und Betrieb von Beginn an. So entsteht keine isolierte Einzellösung, sondern ein belastbarer Teil Ihrer Systemlandschaft.'
+                    : 'A*E Systems considers interfaces, failure modes, security, and operations from the start—creating a resilient part of your system landscape rather than an isolated solution.'}
+                </p>
+              </>
+            </div>
+          </>
+        </div>
+      </section>
+      <ContactCTA {locale} />
+    </>
+  ) : (
+    <>
+      <section class="section border-b" style="border-color:var(--line)">
+        <div class="shell">
+          <>
+            <p class="kicker">A*E Systems / {kind}</p>
+            <h1 class="display !text-[clamp(3rem,7vw,6.4rem)]">{headings[kind as keyof typeof headings]}</h1>
+          </>
+          {kind === 'services' && (
+            <p class="lede">
+              {de
+                ? 'Software, Infrastruktur und reale Geräte werden als ein zusammenhängendes System geplant, entwickelt und betrieben.'
+                : 'Software, infrastructure, and physical devices are designed, built, and operated as one connected system.'}
+            </p>
+          )}
+          {kind === 'projects' && (
+            <p class="lede">
+              {de
+                ? 'Ausgewählte technische Projektkontexte. Kundennamen und nicht belegte Kennzahlen werden bewusst nicht veröffentlicht.'
+                : 'Selected technical project contexts. Client names and unsupported metrics are intentionally not published.'}
+            </p>
+          )}
+          {kind === 'technologies' && (
+            <p class="lede">
+              {de
+                ? 'Ein pragmatischer Stack für Anwendungen, Daten, Infrastruktur und Integration.'
+                : 'A pragmatic stack for applications, data, infrastructure, and integration.'}
+            </p>
+          )}
+          {kind === 'about' && (
+            <p class="lede">
+              {de
+                ? 'A*E Systems ist die IT-Dienstleistungsmarke von Arianit Elshani in Reutlingen.'
+                : 'A*E Systems is the IT services brand of Arianit Elshani, based in Reutlingen.'}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {kind === 'services' && (
+        <section class="section">
+          <div class="shell">
+            <ServiceGrid {locale} />
+          </div>
+        </section>
+      )}
+      {kind === 'projects' && (
+        <section class="section">
+          <div class="shell grid gap-5 lg:grid-cols-3">
+            {projects.map((project, index) => (
+              <article class="surface rounded-xl p-7">
+                <span class="font-mono text-xs text-brand-500">0{index + 1} / PROJECT CONTEXT</span>
+                <h2 class="mt-16 text-2xl font-semibold tracking-[-.04em]">{project.title[locale]}</h2>
+                <p class="mt-3 text-[var(--muted)]">{project.description[locale]}</p>
+                <div class="mt-7 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span class="rounded-md border px-2.5 py-1 font-mono text-xs" style="border-color:var(--line)">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="shell mt-10">
+            <p class="rounded-lg border border-brand-500/30 bg-brand-500/5 p-5 text-sm text-[var(--muted)]">
+              {de
+                ? 'Weitere Details und Referenzgespräche sind abhängig von Vertraulichkeit und Freigabe im direkten Austausch möglich.'
+                : 'Further details and reference discussions may be available directly, subject to confidentiality and approval.'}
+            </p>
+          </div>
+        </section>
+      )}
+      {kind === 'technologies' && (
+        <section class="section">
+          <div class="shell grid gap-5 md:grid-cols-2">
+            {technologyGroups.map((group, index) => (
+              <article class="surface rounded-xl p-7">
+                <div class="flex items-center justify-between">
+                  <span class="kicker">0{index + 1}</span>
+                  <span class="font-mono text-xs text-[var(--muted)]">{group.label}</span>
+                </div>
+                <div class="mt-12 flex flex-wrap gap-3">
+                  {group.items.map((item) => (
+                    <span
+                      class="rounded-lg border bg-[var(--surface-subtle)] px-4 py-2 font-mono text-sm"
+                      style="border-color:var(--line)"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {kind === 'about' && (
+        <section class="section">
+          <div class="shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
+            <div class="surface technical-grid rounded-xl p-8">
+              <p class="kicker">Owner / Engineer</p>
+              <h2 class="mt-5 text-3xl font-semibold tracking-[-.04em]">Arianit Elshani</h2>
+              <p class="mt-3 text-[var(--muted)]">{t.location}</p>
+            </div>
+            <div class="prose max-w-3xl">
+              <p>
+                {de
+                  ? 'Der Schwerpunkt liegt auf individuellen Anwendungen, Systemarchitektur, Infrastruktur und der Integration technischer Komponenten. Entscheidend ist nicht ein einzelnes Framework, sondern das verlässliche Zusammenspiel des gesamten Systems.'
+                  : 'The focus is on custom applications, system architecture, infrastructure, and integrating technical components. The decisive factor is not one framework, but the reliable interaction of the system as a whole.'}
+              </p>
+              <h2>{de ? 'Arbeitsweise' : 'Approach'}</h2>
+              <p>
+                {de
+                  ? 'Anforderungen werden präzisiert, Schnittstellen sichtbar gemacht und technische Entscheidungen nachvollziehbar dokumentiert. Umsetzung und Betrieb werden gemeinsam gedacht.'
+                  : 'Requirements are clarified, interfaces are made visible, and technical decisions are documented transparently. Implementation and operations are considered together.'}
+              </p>
+              <h2>{de ? 'Standort' : 'Location'}</h2>
+              <p>
+                {de
+                  ? 'A*E Systems arbeitet von Reutlingen aus und unterstützt Projekte remote sowie nach Absprache vor Ort.'
+                  : 'A*E Systems operates from Reutlingen and supports projects remotely or on-site by arrangement.'}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+      {kind === 'contact' && (
+        <section class="section">
+          <div class="shell grid gap-10 lg:grid-cols-[1fr_.8fr]">
+            <div>
+              <p class="text-xl text-[var(--muted)]">{t.contactText}</p>
+              <a class="button button-primary mt-8" href="mailto:info@elshani.info">
+                info@elshani.info
+              </a>
+              <p class="mt-5 text-sm text-[var(--muted)]">
+                {de
+                  ? 'Bitte vor Veröffentlichung prüfen, ob dieses Postfach eingerichtet ist.'
+                  : 'Please verify this mailbox is configured before publishing.'}
+              </p>
+            </div>
+            <aside class="surface rounded-xl p-7">
+              <p class="kicker">Project brief</p>
+              <ul class="mt-6 space-y-4 text-[var(--muted)]">
+                <li>01 / {de ? 'Ausgangslage und Ziel' : 'Context and objective'}</li>
+                <li>02 / {de ? 'Bestehende Systeme und Schnittstellen' : 'Existing systems and interfaces'}</li>
+                <li>03 / {de ? 'Zeitrahmen und Rahmenbedingungen' : 'Timeline and constraints'}</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+      )}
+      {kind === 'imprint' && (
+        <section class="section">
+          <div class="shell prose max-w-3xl">
+            <h2>{de ? 'Angaben gemäß § 5 DDG' : 'Provider information'}</h2>
+            <p>
+              <strong>Arianit Elshani</strong>
+              <br />
+              A*E Systems
+              <br />
+              Software & Systems Engineering
+              <br />
+              Reutlingen, Deutschland
+            </p>
+            <div class="my-8 rounded-lg border border-amber-500/40 bg-amber-500/10 p-5 text-[var(--ink)]">
+              <strong>{de ? 'Vor Veröffentlichung ergänzen:' : 'Complete before publication:'}</strong>{' '}
+              {de
+                ? 'Die vollständige ladungsfähige Straßenanschrift fehlt in den bereitgestellten Angaben.'
+                : 'The full physical service address was not included in the supplied information.'}
+            </div>
+            <h2>{t.contact}</h2>
+            <p>
+              E-Mail: <a href="mailto:info@elshani.info">info@elshani.info</a>
+            </p>
+            <h2>{de ? 'Verantwortlich für den Inhalt' : 'Responsible for content'}</h2>
+            <p>Arianit Elshani</p>
+            <h2>{de ? 'Haftung für Links' : 'Liability for links'}</h2>
+            <p>
+              {de
+                ? 'Für Inhalte externer Seiten, auf die diese Website verweist, sind ausschließlich deren Betreiber verantwortlich.'
+                : 'The operators of external websites linked from this website are solely responsible for their content.'}
+            </p>
+          </div>
+        </section>
+      )}
+      {kind === 'privacy' && (
+        <section class="section">
+          <div class="shell prose max-w-3xl">
+            <p>
+              {de
+                ? 'Diese Datenschutzerklärung beschreibt die Verarbeitung personenbezogener Daten beim Besuch von elshani.info.'
+                : 'This privacy policy describes the processing of personal data when visiting elshani.info.'}
+            </p>
+            <h2>{de ? 'Verantwortlicher' : 'Controller'}</h2>
+            <p>
+              Arianit Elshani · A*E Systems · Reutlingen
+              <br />
+              E-Mail: <a href="mailto:info@elshani.info">info@elshani.info</a>
+            </p>
+            <h2>{de ? 'Hosting und Server-Logfiles' : 'Hosting and server logs'}</h2>
+            <p>
+              {de
+                ? 'Beim Aufruf der Website kann der Webhoster technisch erforderliche Zugriffsdaten in Server-Logfiles verarbeiten, insbesondere IP-Adresse, Zeitpunkt, angeforderte Datei, Referrer und Browserinformationen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die konkrete Speicherdauer richtet sich nach dem eingesetzten Hostingtarif und ist vor Veröffentlichung mit dem Anbieter abzugleichen.'
+                : 'When the website is accessed, the hosting provider may process technically required access data in server logs, including IP address, time, requested file, referrer, and browser information. The legal basis is Art. 6(1)(f) GDPR. The exact retention period depends on the hosting plan and must be confirmed with the provider before publication.'}
+            </p>
+            <h2>{de ? 'Kontaktaufnahme' : 'Contact'}</h2>
+            <p>
+              {de
+                ? 'Bei einer Kontaktaufnahme per E-Mail werden die übermittelten Daten zur Bearbeitung der Anfrage verarbeitet. Rechtsgrundlage ist je nach Inhalt Art. 6 Abs. 1 lit. b oder lit. f DSGVO.'
+                : 'When you contact us by email, the submitted data is processed to handle your inquiry. Depending on the context, the legal basis is Art. 6(1)(b) or (f) GDPR.'}
+            </p>
+            <h2>{de ? 'Cookies und Tracking' : 'Cookies and tracking'}</h2>
+            <p>
+              {de
+                ? 'Diese Website setzt keine Analyse-, Marketing- oder Tracking-Dienste ein. Die Auswahl des Farbschemas wird ausschließlich lokal im Browser gespeichert und nicht an einen Server übertragen.'
+                : 'This website does not use analytics, marketing, or tracking services. The selected color scheme is stored only in the browser and is not transmitted to a server.'}
+            </p>
+            <h2>{de ? 'Ihre Rechte' : 'Your rights'}</h2>
+            <p>
+              {de
+                ? 'Sie haben im gesetzlichen Rahmen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde.'
+                : 'Within the legal framework, you have rights to access, rectification, erasure, restriction, portability, and objection, as well as the right to lodge a complaint with a supervisory authority.'}
+            </p>
+            <h2>{de ? 'Stand' : 'Last updated'}</h2>
+            <p>December 2026</p>
+          </div>
+        </section>
+      )}
+      {!['contact', 'imprint', 'privacy'].includes(kind) && <ContactCTA {locale} />}
+    </>
+  )
+}

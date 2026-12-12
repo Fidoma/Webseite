@@ -1,0 +1,26 @@
+---
+import { copy, pathFor, type Locale } from '~/data/site';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+
+<section class="section">
+  <div class="shell">
+    <div class="relative overflow-hidden rounded-2xl bg-[#111217] px-6 py-12 text-white sm:px-12 sm:py-16">
+      <div class="technical-grid absolute inset-0 opacity-30"></div>
+      <div class="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <span class="kicker">05 / Contact</span>
+          <h2 class="mt-4 text-4xl font-semibold tracking-[-.05em] sm:text-5xl">{t.contactTitle}</h2>
+          <p class="mt-4 max-w-2xl text-[#aeb3be]">{t.contactText}</p>
+        </div>
+        <a class="button border-white bg-white text-black hover:bg-brand-50" href={pathFor(locale, 'contact')}
+          >{t.contactButton}</a
+        >
+      </div>
+    </div>
+  </div>
+</section>

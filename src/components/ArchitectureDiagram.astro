@@ -1,0 +1,41 @@
+---
+import type { Locale } from '~/data/site';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const label =
+  locale === 'de'
+    ? 'Architekturdiagramm vernetzter Software-, Payment-, Hardware- und Infrastruktursysteme'
+    : 'Architecture diagram connecting software, payment, hardware, and infrastructure systems';
+---
+
+<div
+  class="surface technical-grid relative overflow-hidden rounded-2xl p-4 shadow-[0_30px_90px_rgba(15,23,42,.08)] sm:p-7"
+>
+  <svg viewBox="0 0 520 390" role="img" aria-label={label} class="h-auto w-full">
+    <g fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.4">
+      <path d="M260 194H120V84M260 194H400V84M260 194H120v112M260 194H400v112"></path>
+      <circle cx="260" cy="194" r="120" stroke-dasharray="4 8"></circle>
+    </g>
+    <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.4">
+      <rect x="46" y="48" width="148" height="72" rx="10"></rect><rect x="326" y="48" width="148" height="72" rx="10"
+      ></rect>
+      <rect x="46" y="270" width="148" height="72" rx="10"></rect><rect x="326" y="270" width="148" height="72" rx="10"
+      ></rect>
+      <rect x="194" y="151" width="132" height="86" rx="13" stroke="#6366f1"></rect>
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13">
+      <text x="120" y="88">SOFTWARE</text><text x="400" y="88">PAYMENT / ZVT</text>
+      <text x="120" y="310">HARDWARE</text><text x="400" y="310">INFRASTRUCTURE</text>
+      <text x="260" y="204" font-size="34" font-weight="800">A<tspan fill="#6366f1">*</tspan>E</text>
+    </g>
+    <g fill="#6366f1"
+      ><circle cx="120" cy="84" r="4"></circle><circle cx="400" cy="84" r="4"></circle><circle cx="120" cy="306" r="4"
+      ></circle><circle cx="400" cy="306" r="4"></circle></g
+    >
+  </svg>
+  <div class="absolute bottom-4 left-5 font-mono text-[.65rem] font-semibold tracking-[.15em] text-brand-500 uppercase">
+    01 — Connected systems
+  </div>
+</div>

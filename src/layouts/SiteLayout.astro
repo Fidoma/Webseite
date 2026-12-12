@@ -1,0 +1,67 @@
+---
+import '~/assets/styles/tailwind.css';
+import Footer from '~/components/Footer.astro';
+import Header from '~/components/Header.astro';
+import { alternatePath, type Route } from '~/data/site';
+
+interface Props {
+  route: Route;
+  title: string;
+  description: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { route, title, description, schema } = Astro.props;
+const canonical = new URL(route.path, Astro.site);
+const alternate = new URL(alternatePath(route), Astro.site);
+const fullTitle = title === 'A*E Systems' ? 'A*E Systems — Software & Systems Engineering' : `${title} — A*E Systems`;
+const localeCode = route.locale === 'de' ? 'de_DE' : 'en_US';
+const skipLabel = route.locale === 'de' ? 'Zum Inhalt springen' : 'Skip to content';
+---
+
+<!doctype html>
+<html lang={route.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#08090c" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={route.locale === 'de' ? 'en' : 'de'} href={alternate} />
+    <link rel="alternate" hreflang={route.locale} href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A*E Systems" />
+    <meta property="og:locale" content={localeCode} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/opengraph.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/opengraph.png', Astro.site)} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('ae-theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#content"
+      class="fixed left-4 top-3 z-[100] -translate-y-20 rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white focus:translate-y-0"
+      >{skipLabel}</a
+    >
+    <Header route={route} />
+    <main id="content"><slot /></main>
+    <Footer locale={route.locale} />
+  </body>
+</html>

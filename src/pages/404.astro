@@ -1,24 +1,15 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
-
-const title = `Error 404`;
+import SiteLayout from '~/layouts/SiteLayout.astro';
+import { pathFor, routes } from '~/data/site';
+const route = routes.find((entry) => entry.path === '/')!;
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          But don't worry, you can find plenty of other things on our homepage.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
-      </div>
+<SiteLayout {route} title="404" description="Die angeforderte Seite wurde nicht gefunden.">
+  <section class="section">
+    <div class="shell">
+      <p class="kicker">404 / Not found</p><h1 class="display">Diese Seite existiert nicht.</h1><p class="lede">
+        Der Link ist möglicherweise veraltet oder die Adresse wurde falsch eingegeben.
+      </p><a class="button button-primary mt-8" href={pathFor('de', 'home')}>Zur Startseite</a>
     </div>
   </section>
-</Layout>
+</SiteLayout>

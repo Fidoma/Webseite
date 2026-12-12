@@ -1,0 +1,16 @@
+---
+import PageRenderer from '~/components/pages/PageRenderer.astro';
+import { routes, type Route } from '~/data/site';
+
+export const getStaticPaths = () =>
+  routes
+    .filter((entry) => entry.path !== '/')
+    .map((route) => ({ params: { path: route.path.slice(1) }, props: { route } }));
+
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+---
+
+<PageRenderer {route} />

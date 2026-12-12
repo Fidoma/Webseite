@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { copy, pathFor, type Locale } from '~/data/site';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+
+<footer class="border-t" style="border-color:var(--line)">
+  <div class="shell grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-end">
+    <div>
+      <Logo href={pathFor(locale, 'home')} />
+      <p class="mt-4 max-w-md text-sm text-[var(--muted)]">Software & Systems Engineering<br />{t.location}</p>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--muted)] md:justify-end">
+      <a class="hover:text-brand-500" href={pathFor(locale, 'imprint')}>{t.imprint}</a>
+      <a class="hover:text-brand-500" href={pathFor(locale, 'privacy')}>{t.privacy}</a>
+      <span>© {new Date().getFullYear()} Arianit Elshani</span>
+    </div>
+  </div>
+</footer>

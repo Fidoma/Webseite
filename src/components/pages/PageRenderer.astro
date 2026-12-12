@@ -1,0 +1,75 @@
+---
+import HomePage from './HomePage.astro';
+import ContentPage from './ContentPage.astro';
+import SiteLayout from '~/layouts/SiteLayout.astro';
+import { services, type Route } from '~/data/site';
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+const de = route.locale === 'de';
+const titles: Record<string, string> = {
+  home: 'A*E Systems',
+  services: de ? 'Leistungen' : 'Services',
+  projects: de ? 'Projekte' : 'Projects',
+  technologies: de ? 'Technologien' : 'Technologies',
+  about: de ? 'Über mich' : 'About',
+  contact: de ? 'Kontakt' : 'Contact',
+  imprint: de ? 'Impressum' : 'Legal notice',
+  privacy: de ? 'Datenschutz' : 'Privacy',
+};
+const title = route.kind === 'service' && route.service ? route.service.title[route.locale] : titles[route.kind];
+const descriptions: Record<string, string> = {
+  home: de
+    ? 'A*E Systems entwickelt individuelle Software, IT-Infrastruktur und vernetzte Systeme in Reutlingen.'
+    : 'A*E Systems engineers custom software, IT infrastructure, and connected systems in Reutlingen.',
+  services: de
+    ? 'Software Engineering, IT-Administration, Payment, AI, DevOps und Systemintegration aus einer Hand.'
+    : 'Software engineering, IT administration, payments, AI, DevOps, and systems integration from one partner.',
+  projects: de
+    ? 'Ausgewählte Entwicklungen von A*E Systems aus PMS, Sprach-KI und FinTS-Integration.'
+    : 'Selected A*E Systems work across PMS, voice AI, and FinTS integration.',
+  technologies: de
+    ? 'Technologien und Protokolle für Anwendungen, Daten, Infrastruktur und Geräteintegration.'
+    : 'Technologies and protocols for applications, data, infrastructure, and device integration.',
+  about: de
+    ? 'Über Arianit Elshani und den ganzheitlichen Engineering-Ansatz von A*E Systems in Reutlingen.'
+    : 'About Arianit Elshani and the end-to-end engineering approach of A*E Systems in Reutlingen.',
+  contact: de
+    ? 'Kontakt zu A*E Systems für individuelle Software, Infrastruktur und Systemintegration.'
+    : 'Contact A*E Systems about custom software, infrastructure, and systems integration.',
+  imprint: de ? 'Anbieterkennzeichnung von A*E Systems.' : 'Legal provider information for A*E Systems.',
+  privacy: de ? 'Datenschutzerklärung für die Website elshani.info.' : 'Privacy policy for the website elshani.info.',
+};
+const description =
+  route.kind === 'service' && route.service ? route.service.short[route.locale] : descriptions[route.kind];
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'A*E Systems',
+  alternateName: 'A*E Systems — Software & Systems Engineering',
+  url: 'https://elshani.info',
+  founder: { '@type': 'Person', name: 'Arianit Elshani' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Reutlingen', addressCountry: 'DE' },
+  areaServed: 'Germany',
+  serviceType: services.map((service) => service.title[route.locale]),
+};
+const schema =
+  route.kind === 'service' && route.service
+    ? [
+        organization,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: route.service.title[route.locale],
+          description: route.service.short[route.locale],
+          provider: { '@type': 'Organization', name: 'A*E Systems', url: 'https://elshani.info' },
+          areaServed: 'Germany',
+        },
+      ]
+    : organization;
+---
+
+<SiteLayout {route} {title} {description} {schema}>
+  {route.kind === 'home' ? <HomePage locale={route.locale} /> : <ContentPage {route} />}
+</SiteLayout>

@@ -1,152 +1,196 @@
 @import 'tailwindcss';
 
-@plugin "@tailwindcss/typography";
-
-/* shadcn/ui-compatible tokens derived from the --aw-* variables. */
-@import './shadcn.css';
-
-@variant dark (&:where(.dark, .dark *));
-
-@custom-variant intersect (&:not([no-intersect]));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: var(--aw-color-primary);
-  --color-secondary: var(--aw-color-secondary);
-  --color-accent: var(--aw-color-accent);
-  --color-heading: var(--aw-color-text-heading);
-  --color-default: var(--aw-color-text-default);
-  --color-muted: var(--aw-color-text-muted);
-  --color-link: var(--aw-color-link, var(--aw-color-primary));
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --color-brand-50: #eef2ff;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-950: #1e1b4b;
+  --animate-enter: enter 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 
-  --font-sans:
-    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-    'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
-
-  --animate-fade: fadeInUp 0.5s both;
-
-  @keyframes fadeInUp {
-    0% {
+  @keyframes enter {
+    from {
       opacity: 0;
-      transform: translateY(0.75rem);
+      transform: translateY(18px);
     }
-    100% {
+    to {
       opacity: 1;
       transform: translateY(0);
     }
   }
 }
 
-@utility bg-page {
-  background-color: var(--aw-color-bg-page);
+:root {
+  color-scheme: light;
+  --page: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f5f5f7;
+  --ink: #101114;
+  --muted: #656b76;
+  --line: #dedfe4;
+  --grid: rgba(15, 23, 42, 0.055);
 }
 
-@utility bg-dark {
-  background-color: var(--aw-color-bg-page-dark);
+:root.dark {
+  color-scheme: dark;
+  --page: #08090c;
+  --surface: #0e1015;
+  --surface-subtle: #12151c;
+  --ink: #f4f5f7;
+  --muted: #9da4b1;
+  --line: #292d36;
+  --grid: rgba(255, 255, 255, 0.055);
 }
 
-@utility text-page {
-  color: var(--aw-color-text-default);
+* {
+  box-sizing: border-box;
 }
-
-@utility text-muted {
-  color: var(--aw-color-text-muted);
+html {
+  scroll-behavior: smooth;
+  background: var(--page);
 }
-
-@utility btn {
-  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
-
-@utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+::selection {
+  background: #6366f1;
+  color: white;
 }
-
-@utility btn-secondary {
-  @apply btn;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
-@utility btn-tertiary {
-  @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+button {
+  font: inherit;
 }
-
-/* Sticky header: solid page background on phones, translucent page background with blur on desktop. */
-#header.scroll > div:first-child {
-  @apply bg-page lg:backdrop-blur-md;
-  box-shadow: 0 0.375rem 1.5rem 0 rgb(140 152 164 / 13%);
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
 }
-@media (width >= 64rem) {
-  #header.scroll > div:first-child {
-    background-color: color-mix(in srgb, var(--aw-color-bg-page) 90%, transparent);
+.shell {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.kicker {
+  color: #6366f1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.display {
+  max-width: 960px;
+  margin: 18px 0 0;
+  font-size: clamp(3rem, 8vw, 7.4rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+}
+.headline {
+  margin: 14px 0 0;
+  font-size: clamp(2.15rem, 5vw, 4.6rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+.lede {
+  max-width: 720px;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+.muted {
+  color: var(--muted);
+}
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.technical-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 20px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 650;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+.button:hover {
+  transform: translateY(-2px);
+  border-color: #818cf8;
+}
+.button-primary {
+  border-color: #4f46e5;
+  background: #4f46e5;
+  color: white;
+}
+.button-primary:hover {
+  background: #4338ca;
+}
+.prose h2 {
+  margin-top: 2.8rem;
+  font-size: 1.65rem;
+  letter-spacing: -0.03em;
+}
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.15rem;
+}
+.prose p,
+.prose li {
+  color: var(--muted);
+}
+.prose a {
+  color: #6366f1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose ul {
+  padding-left: 1.2rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
-.dark #header.scroll > div:first-child,
-#header.scroll.dark > div:first-child {
-  @apply border-b border-gray-500/20;
-  box-shadow: none;
-}
-
-#header.expanded nav {
-  position: fixed;
-  top: 70px;
-  left: 0;
-  right: 0;
-  bottom: 70px !important;
-  padding: 0 5px;
-}
-
-.dropdown:focus .dropdown-menu,
-.dropdown:focus-within .dropdown-menu,
-.dropdown:hover .dropdown-menu {
-  display: block;
-}
-
-[astro-icon].icon-light > * {
-  stroke-width: 1.2;
-}
-
-[astro-icon].icon-bold > * {
-  stroke-width: 2.4;
-}
-
-[data-aw-toggle-menu] path {
-  @apply transition;
-}
-[data-aw-toggle-menu].expanded g > path:first-child {
-  @apply -rotate-45 translate-y-[15px] translate-x-[-3px];
-}
-[data-aw-toggle-menu].expanded g > path:last-child {
-  @apply rotate-45 translate-y-[-8px] translate-x-[14px];
-}
-
-/* Current page in the header navigation (set server-side in Header.astro and
-   kept in sync on client-side navigations). Override --aw-color-link in
-   CustomStyles.astro to change the colour. */
-#header nav .aw-link-active {
-  @apply text-link;
-}
-
-.dd *:first-child {
-  margin-top: 0;
-}
-
-/* Blog prose: inline code without the typography plugin's backticks, and
-   code blocks that follow the light/dark theme (Shiki dual themes). */
-.prose :where(code):not(:where(pre *)) {
-  background-color: color-mix(in oklab, var(--aw-color-text-default) 8%, transparent);
-  border-radius: 0.25rem;
-  padding: 0.125rem 0.375rem;
-  font-weight: 500;
-}
-.prose :where(code):not(:where(pre *))::before,
-.prose :where(code):not(:where(pre *))::after {
-  content: none;
-}
-.prose :where(pre.astro-code) {
-  border: 1px solid color-mix(in oklab, var(--aw-color-text-default) 12%, transparent);
-}
-.dark .astro-code,
-.dark .astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 32px, 1180px);
+  }
+  .display {
+    letter-spacing: -0.055em;
+  }
 }

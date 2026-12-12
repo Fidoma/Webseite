@@ -1,0 +1,115 @@
+---
+import Logo from './Logo.astro';
+import { alternatePath, copy, pathFor, type Route } from '~/data/site';
+
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+const t = copy[route.locale];
+const links = [
+  [t.services, pathFor(route.locale, 'services')],
+  [t.projects, pathFor(route.locale, 'projects')],
+  [t.technologies, pathFor(route.locale, 'technologies')],
+  [t.about, pathFor(route.locale, 'about')],
+  [t.contact, pathFor(route.locale, 'contact')],
+] as const;
+const active = (href: string) => href !== '/' && Astro.url.pathname.startsWith(href);
+---
+
+<header
+  class="sticky top-0 z-50 border-b bg-[color-mix(in_srgb,var(--page)_88%,transparent)] backdrop-blur-xl"
+  style="border-color:var(--line)"
+>
+  <div class="shell flex h-[72px] items-center justify-between gap-5">
+    <Logo href={pathFor(route.locale, 'home')} />
+    <nav class="hidden items-center gap-7 lg:flex" aria-label={t.navLabel}>
+      {
+        links.map(([label, href]) => (
+          <a
+            href={href}
+            class:list={[
+              'text-sm font-medium transition hover:text-brand-500',
+              active(href) ? 'text-brand-500' : 'text-[var(--muted)]',
+            ]}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="hidden items-center gap-2 lg:flex">
+      <a
+        href={alternatePath(route)}
+        class="rounded-md px-2 py-2 font-mono text-xs font-semibold text-[var(--muted)] hover:text-brand-500"
+        hreflang={route.locale === 'de' ? 'en' : 'de'}>{route.locale === 'de' ? 'EN' : 'DE'}</a
+      >
+      <button
+        type="button"
+        data-theme-toggle
+        class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border bg-[var(--surface)] text-[var(--muted)] hover:text-brand-500"
+        style="border-color:var(--line)"
+        aria-label={t.theme}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="h-[18px] w-[18px]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          ><path
+            d="M12 3v2m0 14v2M3 12h2m14 0h2m-3.64-6.36-1.42 1.42M8.06 15.94l-1.42 1.42m0-11.72 1.42 1.42m7.88 8.88 1.42 1.42"
+          ></path><circle cx="12" cy="12" r="3.5"></circle></svg
+        >
+      </button>
+    </div>
+    <details class="group relative lg:hidden">
+      <summary
+        class="flex h-10 cursor-pointer list-none items-center gap-2 rounded-lg border bg-[var(--surface)] px-3 text-sm font-semibold [&::-webkit-details-marker]:hidden"
+        style="border-color:var(--line)"
+      >
+        <span>{t.menu}</span><span class="text-brand-500">+</span>
+      </summary>
+      <div
+        class="absolute right-0 mt-3 w-[min(84vw,340px)] rounded-xl border bg-[var(--surface)] p-3 shadow-2xl"
+        style="border-color:var(--line)"
+      >
+        <nav class="grid" aria-label={t.navLabel}>
+          {
+            links.map(([label, href]) => (
+              <a href={href} class="rounded-lg px-4 py-3 text-base font-medium hover:bg-[var(--surface-subtle)]">
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="mt-2 flex items-center justify-between border-t px-3 pt-3" style="border-color:var(--line)">
+          <a href={alternatePath(route)} class="font-mono text-sm text-brand-500">{t.language}</a>
+          <button
+            type="button"
+            data-theme-toggle
+            class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border"
+            style="border-color:var(--line)"
+            aria-label={t.theme}>◐</button
+          >
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  const bindThemeButtons = () => {
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      if (button.getAttribute('data-bound')) return;
+      button.setAttribute('data-bound', 'true');
+      button.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('ae-theme', isDark ? 'dark' : 'light');
+      });
+    });
+  };
+  bindThemeButtons();
+  document.addEventListener('astro:page-load', bindThemeButtons);
+</script>

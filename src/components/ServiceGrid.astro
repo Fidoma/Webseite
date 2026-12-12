@@ -1,0 +1,29 @@
+---
+import { copy, servicePath, services, type Locale } from '~/data/site';
+interface Props {
+  locale: Locale;
+  limit?: number;
+}
+const { locale, limit } = Astro.props;
+const t = copy[locale];
+const list = typeof limit === 'number' ? services.slice(0, limit) : services;
+---
+
+<div class="grid border-l border-t sm:grid-cols-2 lg:grid-cols-4" style="border-color:var(--line)">
+  {
+    list.map((service, index) => (
+      <a
+        href={servicePath(locale, service)}
+        class="group min-h-[260px] border-r border-b bg-[var(--surface)] p-6 transition hover:z-10 hover:border-brand-400 hover:bg-[var(--surface-subtle)]"
+        style="border-color:var(--line)"
+      >
+        <span class="font-mono text-xs text-brand-500">{String(index + 1).padStart(2, '0')} /</span>
+        <h3 class="mt-12 text-xl font-semibold tracking-[-.03em]">{service.title[locale]}</h3>
+        <p class="mt-3 text-sm text-[var(--muted)]">{service.short[locale]}</p>
+        <span class="mt-6 inline-block text-sm font-semibold text-brand-500 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+          {t.details}
+        </span>
+      </a>
+    ))
+  }
+</div>
