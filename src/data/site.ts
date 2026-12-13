@@ -107,8 +107,8 @@ export const services: Service[] = [
       en: 'ZVT protocol, payment terminals, and POS systems.',
     },
     intro: {
-      de: 'Zahlungsprozesse benötigen präzise Schnittstellen und klare Fehlerbehandlung. A*E Systems verbindet Kasse, Terminal und Backend.',
-      en: 'Payment flows require precise interfaces and clear error handling. A*E Systems connects POS, terminal, and backend.',
+      de: 'Zahlungsprozesse benötigen präzise Schnittstellen und klare Fehlerbehandlung. Fidoma Systems verbindet Kasse, Terminal und Backend.',
+      en: 'Payment flows require precise interfaces and clear error handling. Fidoma Systems connects POS, terminal, and backend.',
     },
     capabilities: {
       de: [
@@ -241,8 +241,8 @@ export const projectOverview = {
     en: 'Systems that connect processes reliably.',
   },
   description: {
-    de: 'A*E Systems entwickelt technische Lösungen über einzelne Anwendungen hinaus. Software, Daten, Infrastruktur und externe Systeme werden zu belastbaren, wartbaren Abläufen verbunden.',
-    en: 'A*E Systems engineers solutions beyond isolated applications. Software, data, infrastructure, and external systems are connected into resilient, maintainable workflows.',
+    de: 'Fidoma Systems entwickelt technische Lösungen über einzelne Anwendungen hinaus. Software, Daten, Infrastruktur und externe Systeme werden zu belastbaren, wartbaren Abläufen verbunden.',
+    en: 'Fidoma Systems engineers solutions beyond isolated applications. Software, data, infrastructure, and external systems are connected into resilient, maintainable workflows.',
   },
   focus: [
     {
@@ -292,7 +292,7 @@ export const copy = {
     language: 'English',
     contactTitle: 'Ein System im Kopf?',
     contactText:
-      'Beschreiben Sie kurz Ausgangslage und Ziel. A*E Systems meldet sich mit einer realistischen technischen Einschätzung.',
+      'Beschreiben Sie kurz Ausgangslage und Ziel. Fidoma Systems meldet sich mit einer realistischen technischen Einschätzung.',
     contactButton: 'Projekt anfragen',
     allServices: 'Alle Leistungen',
     details: 'Leistung ansehen',
@@ -313,7 +313,7 @@ export const copy = {
     language: 'Deutsch',
     contactTitle: 'Have a system in mind?',
     contactText:
-      'Share the context and desired outcome. A*E Systems will respond with a realistic technical assessment.',
+      'Share the context and desired outcome. Fidoma Systems will respond with a realistic technical assessment.',
     contactButton: 'Start a conversation',
     allServices: 'All services',
     details: 'View service',

@@ -9,7 +9,7 @@ interface Props {
 const { route } = Astro.props;
 const de = route.locale === 'de';
 const titles: Record<string, string> = {
-  home: 'A*E Systems',
+  home: 'Fidoma Systems',
   services: de ? 'Leistungen' : 'Services',
   projects: de ? 'Projekte' : 'Projects',
   technologies: de ? 'Technologien' : 'Technologies',
@@ -21,34 +21,34 @@ const titles: Record<string, string> = {
 const title = route.kind === 'service' && route.service ? route.service.title[route.locale] : titles[route.kind];
 const descriptions: Record<string, string> = {
   home: de
-    ? 'A*E Systems entwickelt individuelle Software, IT-Infrastruktur und vernetzte Systeme in Reutlingen.'
-    : 'A*E Systems engineers custom software, IT infrastructure, and connected systems in Reutlingen.',
+    ? 'Fidoma Systems entwickelt individuelle Software, IT-Infrastruktur und vernetzte Systeme in Reutlingen.'
+    : 'Fidoma Systems engineers custom software, IT infrastructure, and connected systems in Reutlingen.',
   services: de
     ? 'Software Engineering, IT-Administration, Payment, AI, DevOps und Systemintegration aus einer Hand.'
     : 'Software engineering, IT administration, payments, AI, DevOps, and systems integration from one partner.',
   projects: de
-    ? 'Projektansatz von A*E Systems für vernetzte Software, Automatisierung, Integration und zuverlässigen Betrieb.'
-    : 'The A*E Systems project approach to connected software, automation, integration, and reliable operations.',
+    ? 'Projektansatz von Fidoma Systems für vernetzte Software, Automatisierung, Integration und zuverlässigen Betrieb.'
+    : 'The Fidoma Systems project approach to connected software, automation, integration, and reliable operations.',
   technologies: de
     ? 'Technologien und Protokolle für Anwendungen, Daten, Infrastruktur und Geräteintegration.'
     : 'Technologies and protocols for applications, data, infrastructure, and device integration.',
   about: de
-    ? 'Über Arianit Elshani und den ganzheitlichen Engineering-Ansatz von A*E Systems in Reutlingen.'
-    : 'About Arianit Elshani and the end-to-end engineering approach of A*E Systems in Reutlingen.',
+    ? 'Über Arianit Elshani und den ganzheitlichen Engineering-Ansatz von Fidoma Systems in Reutlingen.'
+    : 'About Arianit Elshani and the end-to-end engineering approach of Fidoma Systems in Reutlingen.',
   contact: de
-    ? 'Kontakt zu A*E Systems für individuelle Software, Infrastruktur und Systemintegration.'
-    : 'Contact A*E Systems about custom software, infrastructure, and systems integration.',
-  imprint: de ? 'Anbieterkennzeichnung von A*E Systems.' : 'Legal provider information for A*E Systems.',
-  privacy: de ? 'Datenschutzerklärung für die Website elshani.info.' : 'Privacy policy for the website elshani.info.',
+    ? 'Kontakt zu Fidoma Systems für individuelle Software, Infrastruktur und Systemintegration.'
+    : 'Contact Fidoma Systems about custom software, infrastructure, and systems integration.',
+  imprint: de ? 'Anbieterkennzeichnung von Fidoma Systems.' : 'Legal provider information for Fidoma Systems.',
+  privacy: de ? 'Datenschutzerklärung für die Website fidoma.de.' : 'Privacy policy for the website fidoma.de.',
 };
 const description =
   route.kind === 'service' && route.service ? route.service.short[route.locale] : descriptions[route.kind];
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'A*E Systems',
-  alternateName: 'A*E Systems — Software & Systems Engineering',
-  url: 'https://elshani.info',
+  name: 'Fidoma Systems',
+  alternateName: 'Fidoma Systems — Software & Systems Engineering',
+  url: 'https://fidoma.de',
   founder: { '@type': 'Person', name: 'Arianit Elshani' },
   address: { '@type': 'PostalAddress', addressLocality: 'Reutlingen', addressCountry: 'DE' },
   areaServed: 'Germany',
@@ -63,7 +63,7 @@ const schema =
           '@type': 'Service',
           name: route.service.title[route.locale],
           description: route.service.short[route.locale],
-          provider: { '@type': 'Organization', name: 'A*E Systems', url: 'https://elshani.info' },
+          provider: { '@type': 'Organization', name: 'Fidoma Systems', url: 'https://fidoma.de' },
           areaServed: 'Germany',
         },
       ]

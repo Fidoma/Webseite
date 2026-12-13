@@ -1,6 +1,6 @@
-# A*E Systems website
+# Fidoma Systems website
 
-Statische, zweisprachige Unternehmenswebsite für **A\*E Systems — Software & Systems Engineering** unter [elshani.info](https://elshani.info).
+Statische, zweisprachige Unternehmenswebsite für **Fidoma Systems — Software & Systems Engineering** unter [fidoma.de](https://fidoma.de).
 
 Die Website basiert konzeptionell und strukturell auf dem Open-Source-Template [AstroWind](https://github.com/arthelokyo/astrowind) (MIT). Demo-Seiten, Blog, CMS, Analytics und nicht benötigte Integrationen wurden entfernt. Das Ergebnis ist ein schlanker statischer Astro-Build ohne Backend und Datenbank.
 
@@ -42,9 +42,9 @@ npm run preview
 ## Deployment auf bestehendes Webhosting
 
 1. Produktionsbuild mit `npm run build` erstellen.
-2. Den **Inhalt** von `dist/` per SFTP, SCP oder Deployment-Tool in das Webroot der Domain `elshani.info` hochladen.
+2. Den **Inhalt** von `dist/` per SFTP, SCP oder Deployment-Tool in das Webroot der Domain `fidoma.de` hochladen.
 3. Sicherstellen, dass der Webserver unbekannte Dateien normal mit HTTP 404 beantwortet und HTTPS aktiv ist.
-4. `https://elshani.info/sitemap-index.xml`, deutsche und englische Navigation sowie die 404-Seite prüfen.
+4. `https://fidoma.de/sitemap-index.xml`, deutsche und englische Navigation sowie die 404-Seite prüfen.
 
 Es wird kein Node.js-Prozess auf dem Zielserver benötigt. Nur die Dateien aus `dist/` werden veröffentlicht.
 
@@ -64,7 +64,7 @@ Neue Leistungsbereiche werden dort ergänzt und automatisch in Übersichten, Unt
 Die bereitgestellten Ausgangsdaten enthalten keine vollständige ladungsfähige Anschrift und keine bestätigte Kontaktadresse. Deshalb müssen vor Veröffentlichung zwingend geprüft bzw. ergänzt werden:
 
 - vollständige Straßenanschrift im deutschen und englischen Impressum
-- Funktionsfähigkeit von `info@elshani.info`
+- Funktionsfähigkeit von `info@fidoma.de`
 - Datenschutzerklärung gegen den tatsächlich gewählten Hostinganbieter und dessen Logfile-Speicherdauer
 - fachliche Richtigkeit der allgemeinen Projekt- und Leistungsbeschreibung
 

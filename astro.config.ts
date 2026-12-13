@@ -8,7 +8,7 @@ import { defineConfig } from 'astro/config';
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: 'https://elshani.info',
+  site: 'https://fidoma.de',
   output: 'static',
   trailingSlash: 'never',
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],

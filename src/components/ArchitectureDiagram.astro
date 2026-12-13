@@ -8,15 +8,15 @@ interface Props {
 const { locale } = Astro.props;
 const label =
   locale === 'de'
-    ? 'Systemdiagramm mit A*E Systems als zentralem Knoten, verbunden mit Anwendung, Payment, Datenbank, KI-Agent, Geräten und Server'
-    : 'System diagram with A*E Systems as the central node, connected to application, payment, database, AI agent, devices, and server';
+    ? 'Systemdiagramm mit Fidoma Systems als zentralem Knoten, verbunden mit Anwendung, Payment, Datenbank, KI-Agent, Geräten und Server'
+    : 'System diagram with Fidoma Systems as the central node, connected to application, payment, database, AI agent, devices, and server';
 ---
 
 <figure
   class="surface technical-grid architecture-diagram relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_30px_90px_rgba(15,23,42,.08)]"
 >
   <svg viewBox="0 0 560 420" role="img" aria-labelledby="architecture-title architecture-description">
-    <title id="architecture-title">A*E Systems — Connected system architecture</title>
+    <title id="architecture-title">Fidoma Systems — Connected system architecture</title>
     <desc id="architecture-description">{label}</desc>
 
     <defs>
@@ -91,7 +91,7 @@ const label =
 
     <g class="core-node" transform="translate(214 168)">
       <rect width="132" height="84" rx="14"></rect>
-      <text x="66" y="45" class="core-mark">A<tspan>*</tspan>E</text>
+      <text x="66" y="44" class="core-mark">FIDOMA</text>
       <text x="66" y="64" class="core-label">SYSTEMS</text>
     </g>
   </svg>

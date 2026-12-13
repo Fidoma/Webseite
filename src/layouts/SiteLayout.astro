@@ -13,7 +13,8 @@ interface Props {
 const { route, title, description, schema } = Astro.props;
 const canonical = new URL(route.path, Astro.site);
 const alternate = new URL(alternatePath(route), Astro.site);
-const fullTitle = title === 'A*E Systems' ? 'A*E Systems — Software & Systems Engineering' : `${title} — A*E Systems`;
+const fullTitle =
+  title === 'Fidoma Systems' ? 'Fidoma Systems — Software & Systems Engineering' : `${title} — Fidoma Systems`;
 const localeCode = route.locale === 'de' ? 'de_DE' : 'en_US';
 const skipLabel = route.locale === 'de' ? 'Zum Inhalt springen' : 'Skip to content';
 ---
@@ -33,7 +34,7 @@ const skipLabel = route.locale === 'de' ? 'Zum Inhalt springen' : 'Skip to conte
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="A*E Systems" />
+    <meta property="og:site_name" content="Fidoma Systems" />
     <meta property="og:locale" content={localeCode} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -48,7 +49,7 @@ const skipLabel = route.locale === 'de' ? 'Zum Inhalt springen' : 'Skip to conte
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
       (() => {
-        const saved = localStorage.getItem('ae-theme');
+        const saved = localStorage.getItem('fidoma-theme');
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
       })();

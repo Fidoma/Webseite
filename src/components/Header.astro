@@ -106,7 +106,7 @@ const active = (href: string) => href !== '/' && Astro.url.pathname.startsWith(h
       button.setAttribute('data-bound', 'true');
       button.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('ae-theme', isDark ? 'dark' : 'light');
+        localStorage.setItem('fidoma-theme', isDark ? 'dark' : 'light');
       });
     });
   };
