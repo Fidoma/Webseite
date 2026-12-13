@@ -1,41 +1,254 @@
 ---
 import type { Locale } from '~/data/site';
+
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
 const label =
   locale === 'de'
-    ? 'Architekturdiagramm vernetzter Software-, Payment-, Hardware- und Infrastruktursysteme'
-    : 'Architecture diagram connecting software, payment, hardware, and infrastructure systems';
+    ? 'Systemdiagramm mit A*E Systems als zentralem Knoten, verbunden mit Anwendung, Payment, Datenbank, KI-Agent, Geräten und Server'
+    : 'System diagram with A*E Systems as the central node, connected to application, payment, database, AI agent, devices, and server';
 ---
 
-<div
-  class="surface technical-grid relative overflow-hidden rounded-2xl p-4 shadow-[0_30px_90px_rgba(15,23,42,.08)] sm:p-7"
+<figure
+  class="surface technical-grid architecture-diagram relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_30px_90px_rgba(15,23,42,.08)]"
 >
-  <svg viewBox="0 0 520 390" role="img" aria-label={label} class="h-auto w-full">
-    <g fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.4">
-      <path d="M260 194H120V84M260 194H400V84M260 194H120v112M260 194H400v112"></path>
-      <circle cx="260" cy="194" r="120" stroke-dasharray="4 8"></circle>
+  <svg viewBox="0 0 560 420" role="img" aria-labelledby="architecture-title architecture-description">
+    <title id="architecture-title">A*E Systems — Connected system architecture</title>
+    <desc id="architecture-description">{label}</desc>
+
+    <defs>
+      <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="var(--diagram-accent)" stop-opacity=".16"></stop>
+        <stop offset="1" stop-color="var(--diagram-accent)" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+
+    <g class="connections" fill="none">
+      <path d="M280 210 128 82" pathLength="100"></path>
+      <path d="M280 210 432 82" pathLength="100"></path>
+      <path d="M280 210 474 210" pathLength="100"></path>
+      <path d="M280 210 408 338" pathLength="100"></path>
+      <path d="M280 210 152 338" pathLength="100"></path>
+      <path d="M280 210 86 210" pathLength="100"></path>
     </g>
-    <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.4">
-      <rect x="46" y="48" width="148" height="72" rx="10"></rect><rect x="326" y="48" width="148" height="72" rx="10"
-      ></rect>
-      <rect x="46" y="270" width="148" height="72" rx="10"></rect><rect x="326" y="270" width="148" height="72" rx="10"
-      ></rect>
-      <rect x="194" y="151" width="132" height="86" rx="13" stroke="#6366f1"></rect>
+
+    <g class="data-signals" fill="none" aria-hidden="true">
+      <path d="M280 210 128 82" pathLength="100" style="--signal-delay: -0.3s"></path>
+      <path d="M280 210 432 82" pathLength="100" style="--signal-delay: -2.2s"></path>
+      <path d="M280 210 474 210" pathLength="100" style="--signal-delay: -4.1s"></path>
+      <path d="M280 210 408 338" pathLength="100" style="--signal-delay: -1.2s"></path>
+      <path d="M280 210 152 338" pathLength="100" style="--signal-delay: -3.1s"></path>
+      <path d="M280 210 86 210" pathLength="100" style="--signal-delay: -5s"></path>
     </g>
-    <g fill="currentColor" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13">
-      <text x="120" y="88">SOFTWARE</text><text x="400" y="88">PAYMENT / ZVT</text>
-      <text x="120" y="310">HARDWARE</text><text x="400" y="310">INFRASTRUCTURE</text>
-      <text x="260" y="204" font-size="34" font-weight="800">A<tspan fill="#6366f1">*</tspan>E</text>
+
+    <circle class="core-glow" cx="280" cy="210" r="112" fill="url(#core-glow)"></circle>
+    <circle class="core-orbit" cx="280" cy="210" r="76" fill="none"></circle>
+
+    <g class="system-node" transform="translate(70 52)">
+      <rect width="116" height="60" rx="10"></rect>
+      <circle class="status-halo" cx="18" cy="18" r="7"></circle>
+      <circle class="status-dot" cx="18" cy="18" r="2.75"></circle>
+      <text x="58" y="38">APPLICATION</text>
     </g>
-    <g fill="#6366f1"
-      ><circle cx="120" cy="84" r="4"></circle><circle cx="400" cy="84" r="4"></circle><circle cx="120" cy="306" r="4"
-      ></circle><circle cx="400" cy="306" r="4"></circle></g
-    >
+
+    <g class="system-node" transform="translate(374 52)">
+      <rect width="116" height="60" rx="10"></rect>
+      <circle class="status-halo" cx="18" cy="18" r="7" style="--pulse-delay: -1.3s"></circle>
+      <circle class="status-dot" cx="18" cy="18" r="2.75"></circle>
+      <text x="58" y="38">PAYMENT / ZVT</text>
+    </g>
+
+    <g class="system-node" transform="translate(416 180)">
+      <rect width="116" height="60" rx="10"></rect>
+      <circle class="status-halo" cx="18" cy="18" r="7" style="--pulse-delay: -2.6s"></circle>
+      <circle class="status-dot" cx="18" cy="18" r="2.75"></circle>
+      <text x="58" y="38">DATABASE</text>
+    </g>
+
+    <g class="system-node" transform="translate(350 308)">
+      <rect width="116" height="60" rx="10"></rect>
+      <circle class="status-halo" cx="18" cy="18" r="7" style="--pulse-delay: -3.9s"></circle>
+      <circle class="status-dot" cx="18" cy="18" r="2.75"></circle>
+      <text x="58" y="38">SERVER</text>
+    </g>
+
+    <g class="system-node" transform="translate(94 308)">
+      <rect width="116" height="60" rx="10"></rect>
+      <circle class="status-halo" cx="18" cy="18" r="7" style="--pulse-delay: -2s"></circle>
+      <circle class="status-dot" cx="18" cy="18" r="2.75"></circle>
+      <text x="58" y="38">DEVICES</text>
+    </g>
+
+    <g class="system-node" transform="translate(28 180)">
+      <rect width="116" height="60" rx="10"></rect>
+      <circle class="status-halo" cx="18" cy="18" r="7" style="--pulse-delay: -.7s"></circle>
+      <circle class="status-dot" cx="18" cy="18" r="2.75"></circle>
+      <text x="58" y="38">AI AGENT</text>
+    </g>
+
+    <g class="core-node" transform="translate(214 168)">
+      <rect width="132" height="84" rx="14"></rect>
+      <text x="66" y="45" class="core-mark">A<tspan>*</tspan>E</text>
+      <text x="66" y="64" class="core-label">SYSTEMS</text>
+    </g>
   </svg>
-  <div class="absolute bottom-4 left-5 font-mono text-[.65rem] font-semibold tracking-[.15em] text-brand-500 uppercase">
+
+  <figcaption
+    class="absolute bottom-4 left-5 font-mono text-[.65rem] font-semibold tracking-[.15em] text-brand-500 uppercase"
+  >
     01 — Connected systems
-  </div>
-</div>
+  </figcaption>
+</figure>
+
+<style>
+  .architecture-diagram {
+    --diagram-accent: var(--color-brand-500, #6366f1);
+    --diagram-accent-soft: color-mix(in srgb, var(--diagram-accent) 24%, transparent);
+    isolation: isolate;
+  }
+
+  .architecture-diagram svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--ink);
+  }
+
+  .connections path {
+    stroke: var(--line);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .data-signals path {
+    stroke: var(--diagram-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 4 96;
+    vector-effect: non-scaling-stroke;
+    animation: data-flow 6.2s linear infinite;
+    animation-delay: var(--signal-delay, 0s);
+    filter: drop-shadow(0 0 3px var(--diagram-accent-soft));
+  }
+
+  .core-glow {
+    animation: core-breathe 5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .core-orbit {
+    stroke: var(--diagram-accent-soft);
+    stroke-width: 1;
+    stroke-dasharray: 2 7;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .system-node rect,
+  .core-node rect {
+    fill: var(--surface);
+    stroke: var(--line);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .system-node text {
+    fill: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.045em;
+    text-anchor: middle;
+  }
+
+  .status-dot {
+    fill: var(--diagram-accent);
+  }
+
+  .status-halo {
+    fill: var(--diagram-accent-soft);
+    animation: status-pulse 4s ease-in-out infinite;
+    animation-delay: var(--pulse-delay, 0s);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .core-node rect {
+    stroke: var(--diagram-accent);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 12px 24px color-mix(in srgb, var(--diagram-accent) 12%, transparent));
+  }
+
+  .core-mark {
+    fill: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    text-anchor: middle;
+  }
+
+  .core-mark tspan {
+    fill: var(--diagram-accent);
+  }
+
+  .core-label {
+    fill: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-anchor: middle;
+  }
+
+  @keyframes data-flow {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+
+  @keyframes status-pulse {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.35);
+    }
+  }
+
+  @keyframes core-breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.96);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .data-signals path,
+    .status-halo,
+    .core-glow {
+      animation: none;
+    }
+
+    .data-signals path {
+      stroke-dasharray: 4 20;
+      opacity: 0.55;
+    }
+
+    .status-halo {
+      opacity: 0.55;
+    }
+  }
+</style>
