@@ -66,7 +66,7 @@ Die bereitgestellten Ausgangsdaten enthalten keine vollständige ladungsfähige 
 - vollständige Straßenanschrift im deutschen und englischen Impressum
 - Funktionsfähigkeit von `info@elshani.info`
 - Datenschutzerklärung gegen den tatsächlich gewählten Hostinganbieter und dessen Logfile-Speicherdauer
-- fachliche Richtigkeit und Freigabe der drei aufgeführten Projektkontexte
+- fachliche Richtigkeit der allgemeinen Projekt- und Leistungsbeschreibung
 
 Die betreffenden Stellen sind im Quelltext und auf den Recht-/Kontaktseiten bewusst sichtbar gekennzeichnet; es wurden keine Angaben erfunden.
 

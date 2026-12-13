@@ -2,7 +2,7 @@
 import ArchitectureDiagram from '~/components/ArchitectureDiagram.astro';
 import ContactCTA from '~/components/ContactCTA.astro';
 import ServiceGrid from '~/components/ServiceGrid.astro';
-import { copy, pathFor, projects, technologyGroups, type Route } from '~/data/site';
+import { copy, pathFor, projectOverview, technologyGroups, type Route } from '~/data/site';
 interface Props {
   route: Route;
 }
@@ -13,7 +13,7 @@ const de = locale === 'de';
 
 const headings = {
   services: de ? 'Engineering über Systemgrenzen hinweg.' : 'Engineering across system boundaries.',
-  projects: de ? 'Projekte & Entwicklungen.' : 'Projects & development.',
+  projects: de ? 'Projekte im Überblick.' : 'Project overview.',
   technologies: de ? 'Technologien mit System.' : 'Technology with intent.',
   about: de ? 'Technik ganzheitlich umsetzen.' : 'Engineering the whole system.',
   contact: de ? 'Lassen Sie uns über Ihr System sprechen.' : 'Let’s talk about your system.',
@@ -141,28 +141,50 @@ const headings = {
       )}
       {kind === 'projects' && (
         <section class="section">
-          <div class="shell grid gap-5 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <article class="surface rounded-xl p-7">
-                <span class="font-mono text-xs text-brand-500">0{index + 1} / PROJECT CONTEXT</span>
-                <h2 class="mt-16 text-2xl font-semibold tracking-[-.04em]">{project.title[locale]}</h2>
-                <p class="mt-3 text-[var(--muted)]">{project.description[locale]}</p>
-                <div class="mt-7 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span class="rounded-md border px-2.5 py-1 font-mono text-xs" style="border-color:var(--line)">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+          <div class="shell grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+            <div>
+              <p class="kicker">Project approach</p>
+              <h2 class="headline !text-[clamp(2rem,4vw,3.8rem)]">{projectOverview.title[locale]}</h2>
+              <p class="lede">{projectOverview.description[locale]}</p>
+              <div class="mt-8 flex flex-wrap gap-2">
+                {projectOverview.technologies.map((item) => (
+                  <span
+                    class="rounded-md border px-3 py-1.5 font-mono text-xs text-[var(--muted)]"
+                    style="border-color:var(--line)"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="surface overflow-hidden rounded-xl">
+              {projectOverview.focus.map((item, index) => (
+                <article
+                  class="grid gap-5 border-b p-7 last:border-b-0 sm:grid-cols-[auto_1fr]"
+                  style="border-color:var(--line)"
+                >
+                  <span class="font-mono text-xs text-brand-500">0{index + 1}</span>
+                  <div>
+                    <h3 class="text-xl font-semibold tracking-[-.03em]">{item.title[locale]}</h3>
+                    <p class="mt-3 text-[var(--muted)]">{item.description[locale]}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-          <div class="shell mt-10">
-            <p class="rounded-lg border border-brand-500/30 bg-brand-500/5 p-5 text-sm text-[var(--muted)]">
-              {de
-                ? 'Weitere Details und Referenzgespräche sind abhängig von Vertraulichkeit und Freigabe im direkten Austausch möglich.'
-                : 'Further details and reference discussions may be available directly, subject to confidentiality and approval.'}
-            </p>
+          <div
+            class="shell mt-16 grid gap-px overflow-hidden rounded-xl border bg-[var(--line)] md:grid-cols-4"
+            style="border-color:var(--line)"
+          >
+            {(de
+              ? ['Analyse', 'Architektur', 'Umsetzung', 'Betrieb']
+              : ['Analysis', 'Architecture', 'Implementation', 'Operations']
+            ).map((step, index) => (
+              <div class="bg-[var(--surface)] p-6">
+                <span class="font-mono text-xs text-brand-500">0{index + 1}</span>
+                <p class="mt-8 font-semibold">{step}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}

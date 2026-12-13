@@ -235,32 +235,40 @@ export const services: Service[] = [
   },
 ];
 
-export const projects = [
-  {
-    title: { de: 'Hotel Management System', en: 'Hotel Management System' },
-    description: {
-      de: 'Individuelles PMS mit Reservierungsverwaltung und ERP-Anbindung.',
-      en: 'Custom PMS with reservation management and ERP integration.',
-    },
-    tags: ['PMS', 'ERP', 'APIs'],
+export const projectOverview = {
+  title: {
+    de: 'Systeme, die Prozesse zuverlässig verbinden.',
+    en: 'Systems that connect processes reliably.',
   },
-  {
-    title: { de: 'KI-Rezeption', en: 'AI Reception' },
-    description: {
-      de: 'Echtzeit-Sprachkommunikation und Abfrage von Zimmerverfügbarkeiten.',
-      en: 'Real-time voice communication and room availability queries.',
-    },
-    tags: ['Voice AI', 'Realtime', 'Automation'],
+  description: {
+    de: 'A*E Systems entwickelt technische Lösungen über einzelne Anwendungen hinaus. Software, Daten, Infrastruktur und externe Systeme werden zu belastbaren, wartbaren Abläufen verbunden.',
+    en: 'A*E Systems engineers solutions beyond isolated applications. Software, data, infrastructure, and external systems are connected into resilient, maintainable workflows.',
   },
-  {
-    title: { de: 'FinTS Banking Service', en: 'FinTS Banking Service' },
-    description: {
-      de: 'Automatisierter Bankdatenimport und Schnittstellen für Buchhaltungsprozesse.',
-      en: 'Automated bank data import and interfaces for accounting workflows.',
+  focus: [
+    {
+      title: { de: 'Geschäftsanwendungen', en: 'Business applications' },
+      description: {
+        de: 'Individuelle Anwendungen bilden Fachprozesse klar ab und schaffen eine verlässliche Grundlage für den täglichen Betrieb.',
+        en: 'Custom applications map business processes clearly and provide a reliable foundation for daily operations.',
+      },
     },
-    tags: ['FinTS', 'Banking', 'Integration'],
-  },
-] as const;
+    {
+      title: { de: 'Automation & Intelligence', en: 'Automation & intelligence' },
+      description: {
+        de: 'Automatisierte Workflows und KI-gestützte Funktionen reduzieren manuelle Übergaben und beschleunigen wiederkehrende Abläufe.',
+        en: 'Automated workflows and AI-assisted functions reduce manual handoffs and accelerate recurring processes.',
+      },
+    },
+    {
+      title: { de: 'Integration & Betrieb', en: 'Integration & operations' },
+      description: {
+        de: 'Schnittstellen, Geräte, Datenquellen und Infrastruktur werden von der Architektur bis zum stabilen Betrieb gemeinsam betrachtet.',
+        en: 'Interfaces, devices, data sources, and infrastructure are considered together from architecture through stable operations.',
+      },
+    },
+  ],
+  technologies: ['Applications', 'APIs', 'Automation', 'Data', 'Devices', 'Infrastructure'],
+} as const;
 
 export const technologyGroups = [
   { label: 'Application', items: ['TypeScript', 'Java', 'Astro', 'React', 'REST APIs'] },
