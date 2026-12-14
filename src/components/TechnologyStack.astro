@@ -9,7 +9,7 @@ const { locale } = Astro.props;
 const de = locale === 'de';
 const initialTechnology = technologyLayers[0].technologies[0];
 const detailId = `technology-detail-${locale}`;
-const iconUrl = (slug: string) => `/icons/technology/${slug}.svg`;
+const iconUrl = (slug: string) => `/technology-icons/${slug}.svg`;
 ---
 
 <div class="technology-experience" data-technology-stack>
