@@ -277,6 +277,13 @@ export const technologyGroups = [
   { label: 'Integration', items: ['ZVT', 'FinTS', 'TCP/IP', 'Serial', 'WebRTC', 'OIDC'] },
 ] as const;
 
+export const contactDetails = {
+  email: 'info@fidoma.de',
+  phoneDisplay: '+49 163 9135713',
+  phoneInternational: '+491639135713',
+  phoneHref: 'tel:+491639135713',
+} as const;
+
 export const copy = {
   de: {
     services: 'Leistungen',

@@ -2,7 +2,7 @@
 import HomePage from './HomePage.astro';
 import ContentPage from './ContentPage.astro';
 import SiteLayout from '~/layouts/SiteLayout.astro';
-import { services, type Route } from '~/data/site';
+import { contactDetails, services, type Route } from '~/data/site';
 interface Props {
   route: Route;
 }
@@ -49,6 +49,7 @@ const organization = {
   name: 'Fidoma Systems',
   alternateName: 'Fidoma Systems — Software & Systems Engineering',
   url: 'https://fidoma.de',
+  telephone: contactDetails.phoneInternational,
   address: { '@type': 'PostalAddress', addressLocality: 'Reutlingen', addressCountry: 'DE' },
   areaServed: 'Germany',
   serviceType: services.map((service) => service.title[route.locale]),

@@ -3,7 +3,7 @@ import ArchitectureDiagram from '~/components/ArchitectureDiagram.astro';
 import ContactCTA from '~/components/ContactCTA.astro';
 import ServiceGrid from '~/components/ServiceGrid.astro';
 import TechnologyStack from '~/components/TechnologyStack.astro';
-import { copy, pathFor, projectOverview, type Route } from '~/data/site';
+import { contactDetails, copy, pathFor, projectOverview, type Route } from '~/data/site';
 interface Props {
   route: Route;
 }
@@ -231,9 +231,14 @@ const headings = {
           <div class="shell grid gap-10 lg:grid-cols-[1fr_.8fr]">
             <div>
               <p class="text-xl text-[var(--muted)]">{t.contactText}</p>
-              <a class="button button-primary mt-8" href="mailto:info@fidoma.de">
-                info@fidoma.de
-              </a>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a class="button button-primary" href={`mailto:${contactDetails.email}`}>
+                  {contactDetails.email}
+                </a>
+                <a class="button" href={contactDetails.phoneHref}>
+                  {de ? 'Mobil' : 'Mobile'} · {contactDetails.phoneDisplay}
+                </a>
+              </div>
               <p class="mt-5 text-sm text-[var(--muted)]">
                 {de
                   ? 'Bitte vor Veröffentlichung prüfen, ob dieses Postfach eingerichtet ist.'
@@ -270,7 +275,9 @@ const headings = {
             </div>
             <h2>{t.contact}</h2>
             <p>
-              E-Mail: <a href="mailto:info@fidoma.de">info@fidoma.de</a>
+              E-Mail: <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+              <br />
+              {de ? 'Mobil' : 'Mobile'}: <a href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>
             </p>
             <h2>{de ? 'Verantwortlich für den Inhalt' : 'Responsible for content'}</h2>
             <p>Fidoma Systems</p>
