@@ -1,0 +1,813 @@
+---
+import { specializedProtocols, technologyLayers, type TechnologyLocale } from '~/data/technology';
+
+interface Props {
+  locale: TechnologyLocale;
+}
+
+const { locale } = Astro.props;
+const de = locale === 'de';
+const initialTechnology = technologyLayers[0].technologies[0];
+const detailId = `technology-detail-${locale}`;
+const iconUrl = (slug: string) => `/icons/technology/${slug}.svg`;
+---
+
+<div class="technology-experience" data-technology-stack>
+  <section class="stack-panel technical-grid" aria-labelledby={`stack-heading-${locale}`}>
+    <div class="stack-intro">
+      <div>
+        <p class="kicker">System stack</p>
+        <h2 id={`stack-heading-${locale}`} class="stack-title">
+          {de ? 'Vier Ebenen. Ein belastbares System.' : 'Four layers. One resilient system.'}
+        </h2>
+      </div>
+      <p class="stack-copy">
+        {
+          de
+            ? 'Technologien werden nicht isoliert ausgewählt. Entscheidend ist, wie Anwendung, Integration, Daten und Infrastruktur zusammenarbeiten.'
+            : 'Technologies are not selected in isolation. What matters is how application, integration, data, and infrastructure work together.'
+        }
+      </p>
+    </div>
+
+    <div class="stack-layers">
+      {
+        technologyLayers.map((layer, layerIndex) => (
+          <>
+            <article class="stack-layer" data-layer={layer.id}>
+              <div class="layer-heading">
+                <span class="layer-index">0{layerIndex + 1}</span>
+                <div>
+                  <h3>{layer.label[locale]}</h3>
+                  <p>{layer.purpose[locale]}</p>
+                </div>
+              </div>
+              <div class="technology-grid" role="group" aria-label={layer.label[locale]}>
+                {layer.technologies.map((technology, technologyIndex) => {
+                  const active = layerIndex === 0 && technologyIndex === 0;
+                  return (
+                    <button
+                      class:list={['technology-button', { 'is-active': active }]}
+                      type="button"
+                      data-technology-button
+                      data-title={technology.name}
+                      data-description={technology.description[locale]}
+                      data-layer={layer.label[locale]}
+                      aria-controls={detailId}
+                      aria-pressed={active ? 'true' : 'false'}
+                      tabindex={active ? 0 : -1}
+                    >
+                      <span class="technology-icon" aria-hidden="true">
+                        {technology.icon ? (
+                          <>
+                            <span
+                              class="technology-icon-mono"
+                              style={`--technology-mask: url("${iconUrl(technology.icon)}")`}
+                            />
+                            <img
+                              class="technology-icon-color"
+                              src={iconUrl(technology.icon)}
+                              alt=""
+                              width="28"
+                              height="28"
+                              loading="lazy"
+                            />
+                          </>
+                        ) : (
+                          <svg viewBox="0 0 28 28" role="presentation">
+                            <rect x="3.5" y="4.5" width="21" height="19" rx="4" />
+                            <path d="m9 11 3 3-3 3m6 0h4" />
+                          </svg>
+                        )}
+                      </span>
+                      <span>{technology.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </article>
+            {layerIndex < technologyLayers.length - 1 && (
+              <div class="layer-connector" aria-hidden="true">
+                <svg viewBox="0 0 100 36" preserveAspectRatio="none">
+                  <path class="connector-track" d="M50 0v36" />
+                  <circle class="data-impulse data-impulse-a" cx="50" cy="3" r="2.5" />
+                  <circle class="data-impulse data-impulse-b" cx="50" cy="3" r="1.5" />
+                </svg>
+              </div>
+            )}
+          </>
+        ))
+      }
+    </div>
+
+    <aside class="technology-detail" id={detailId} aria-live="polite" aria-atomic="true">
+      <div class="detail-signal" aria-hidden="true"><span></span></div>
+      <div>
+        <p class="detail-meta">
+          <span data-detail-layer>{technologyLayers[0].label[locale]}</span>
+          <span> / </span>
+          <span>{de ? 'Einsatzbereich' : 'Use case'}</span>
+        </p>
+        <h3 data-detail-title>{initialTechnology.name}</h3>
+        <p data-detail-description>{initialTechnology.description[locale]}</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="protocol-section" aria-labelledby={`protocol-heading-${locale}`}>
+    <div class="protocol-heading">
+      <div>
+        <p class="kicker">Protocols & interfaces</p>
+        <h2 id={`protocol-heading-${locale}`} class="stack-title">
+          {de ? 'Spezialisierte Kommunikation.' : 'Specialized communication.'}
+        </h2>
+      </div>
+      <p class="stack-copy">
+        {
+          de
+            ? 'Protokolle verbinden Software mit Banken, Terminals, Geräten, Identitäten und Echtzeitkanälen.'
+            : 'Protocols connect software to banks, terminals, devices, identities, and real-time channels.'
+        }
+      </p>
+    </div>
+    <div class="protocol-grid">
+      {
+        specializedProtocols.map((protocol) => (
+          <article class="protocol-card">
+            <span class="protocol-mark" aria-hidden="true">
+              {protocol.name.slice(0, 2)}
+            </span>
+            <div>
+              <h3>{protocol.name}</h3>
+              <p>{protocol.description[locale]}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="payment-panel technical-grid" aria-labelledby={`payment-heading-${locale}`}>
+    <div class="payment-copy">
+      <p class="kicker">Payment / ZVT</p>
+      <h2 id={`payment-heading-${locale}`} class="stack-title">
+        {de ? 'Transaktionen als klarer Dialog.' : 'Transactions as a clear dialogue.'}
+      </h2>
+      <p class="stack-copy">
+        {
+          de
+            ? 'Die Kassensoftware initiiert die Zahlung. Das Terminal verarbeitet die Transaktion und liefert Status sowie Ergebnis kontrolliert zurück.'
+            : 'The POS software initiates the payment. The terminal processes the transaction and returns status and result in a controlled flow.'
+        }
+      </p>
+      <ul class="payment-steps" aria-label={de ? 'Transaktionsablauf' : 'Transaction flow'}>
+        <li><span>01</span>{de ? 'Betrag übergeben' : 'Send amount'}</li>
+        <li><span>02</span>{de ? 'Zahlung autorisieren' : 'Authorize payment'}</li>
+        <li><span>03</span>{de ? 'Ergebnis bestätigen' : 'Confirm result'}</li>
+      </ul>
+    </div>
+
+    <div class="payment-diagram">
+      <svg viewBox="0 0 760 330" role="img" aria-labelledby={`payment-svg-title-${locale} payment-svg-desc-${locale}`}>
+        <title id={`payment-svg-title-${locale}`}>
+          {
+            de
+              ? 'Kommunikation zwischen Kassensoftware und Zahlungsterminal'
+              : 'POS software to payment terminal communication'
+          }
+        </title>
+        <desc id={`payment-svg-desc-${locale}`}>
+          {
+            de
+              ? 'Animiertes Diagramm mit ZVT-Anfrage, Verarbeitung und Antwort.'
+              : 'Animated diagram showing a ZVT request, processing, and response.'
+          }
+        </desc>
+        <defs>
+          <filter id={`payment-shadow-${locale}`} x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="14" flood-opacity=".12"></feDropShadow>
+          </filter>
+        </defs>
+
+        <path class="payment-track" d="M215 133H545"></path>
+        <path class="payment-track" d="M545 198H215"></path>
+        <path class="payment-signal payment-request" d="M215 133H545"></path>
+        <path class="payment-signal payment-response" d="M545 198H215"></path>
+
+        <g class="diagram-node" filter={`url(#payment-shadow-${locale})`}>
+          <rect x="35" y="76" width="180" height="180" rx="22"></rect>
+          <rect class="node-screen" x="65" y="105" width="120" height="76" rx="10"></rect>
+          <path class="node-line" d="M82 129h62M82 148h84M82 167h46"></path>
+          <circle class="status-pulse" cx="65" cy="220" r="5"></circle>
+          <text x="82" y="224">{de ? 'KASSENSOFTWARE' : 'POS SOFTWARE'}</text>
+        </g>
+
+        <g class="diagram-node" filter={`url(#payment-shadow-${locale})`}>
+          <rect x="545" y="56" width="180" height="220" rx="26"></rect>
+          <rect class="node-screen" x="575" y="86" width="120" height="78" rx="10"></rect>
+          <text class="terminal-value" x="635" y="132" text-anchor="middle">24,90 €</text>
+          <g class="keypad">
+            <circle cx="592" cy="190" r="7"></circle><circle cx="635" cy="190" r="7"></circle><circle
+              cx="678"
+              cy="190"
+              r="7"></circle>
+            <circle cx="592" cy="220" r="7"></circle><circle cx="635" cy="220" r="7"></circle><circle
+              cx="678"
+              cy="220"
+              r="7"></circle>
+          </g>
+          <circle class="status-pulse" cx="575" cy="254" r="5"></circle>
+          <text x="592" y="258">{de ? 'TERMINAL' : 'TERMINAL'}</text>
+        </g>
+
+        <g class="protocol-core">
+          <rect x="310" y="126" width="140" height="78" rx="16"></rect>
+          <text x="380" y="158" text-anchor="middle">ZVT</text>
+          <text class="protocol-subtitle" x="380" y="181" text-anchor="middle">TCP/IP · SERIAL</text>
+        </g>
+        <text class="flow-label" x="380" y="112" text-anchor="middle">{de ? 'ANFRAGE' : 'REQUEST'}</text>
+        <text class="flow-label" x="380" y="226" text-anchor="middle">{de ? 'ANTWORT' : 'RESPONSE'}</text>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<script>
+  const initializeTechnologyStacks = () => {
+    document.querySelectorAll<HTMLElement>('[data-technology-stack]').forEach((stack) => {
+      if (stack.dataset.bound === 'true') return;
+      stack.dataset.bound = 'true';
+
+      const buttons = Array.from(stack.querySelectorAll<HTMLButtonElement>('[data-technology-button]'));
+      const title = stack.querySelector<HTMLElement>('[data-detail-title]');
+      const description = stack.querySelector<HTMLElement>('[data-detail-description]');
+      const layer = stack.querySelector<HTMLElement>('[data-detail-layer]');
+
+      const selectTechnology = (button: HTMLButtonElement, focus = false) => {
+        buttons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        if (title) title.textContent = button.dataset.title ?? '';
+        if (description) description.textContent = button.dataset.description ?? '';
+        if (layer) layer.textContent = button.dataset.layer ?? '';
+        if (focus) button.focus();
+      };
+
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', () => selectTechnology(button));
+        button.addEventListener('keydown', (event) => {
+          if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let nextIndex = index;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % buttons.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp')
+            nextIndex = (index - 1 + buttons.length) % buttons.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = buttons.length - 1;
+          selectTechnology(buttons[nextIndex], true);
+        });
+      });
+    });
+  };
+
+  initializeTechnologyStacks();
+  document.addEventListener('astro:page-load', initializeTechnologyStacks);
+</script>
+
+<style>
+  .technology-experience {
+    display: grid;
+    gap: clamp(5rem, 9vw, 8rem);
+  }
+
+  .stack-panel,
+  .payment-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background-color: var(--surface);
+  }
+
+  .stack-panel {
+    padding: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .stack-intro,
+  .protocol-heading {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  .stack-title {
+    max-width: 760px;
+    margin: 0.75rem 0 0;
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.03;
+  }
+
+  .stack-copy {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .stack-layers {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .stack-layer {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: 0 12px 35px rgb(10 12 18 / 5%);
+  }
+
+  .layer-heading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .layer-index,
+  .detail-meta,
+  .flow-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .layer-index,
+  .detail-meta {
+    color: var(--color-brand-500);
+  }
+
+  .layer-heading h3,
+  .technology-detail h3,
+  .protocol-card h3 {
+    margin: 0;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  .layer-heading h3 {
+    font-size: 1.25rem;
+  }
+
+  .layer-heading p,
+  .protocol-card p,
+  .technology-detail p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+  }
+
+  .technology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .technology-button {
+    display: flex;
+    min-height: 58px;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-align: left;
+    transition:
+      border-color 180ms ease,
+      background 180ms ease,
+      transform 180ms ease;
+  }
+
+  .technology-button:hover,
+  .technology-button.is-active {
+    border-color: color-mix(in srgb, var(--color-brand-500) 70%, var(--line));
+    background: color-mix(in srgb, var(--color-brand-500) 7%, var(--surface));
+    transform: translateY(-1px);
+  }
+
+  .technology-icon {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    color: var(--muted);
+  }
+
+  .technology-icon-mono,
+  .technology-icon-color {
+    position: absolute;
+    inset: 0;
+    width: 28px;
+    height: 28px;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .technology-icon-mono {
+    background: currentColor;
+    -webkit-mask: var(--technology-mask) center / contain no-repeat;
+    mask: var(--technology-mask) center / contain no-repeat;
+  }
+
+  .technology-icon-color {
+    opacity: 0;
+  }
+
+  .technology-button:hover .technology-icon-mono,
+  .technology-button:focus-visible .technology-icon-mono,
+  .technology-button.is-active .technology-icon-mono {
+    opacity: 0;
+  }
+
+  .technology-button:hover .technology-icon-color,
+  .technology-button:focus-visible .technology-icon-color,
+  .technology-button.is-active .technology-icon-color {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  .technology-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .layer-connector {
+    width: 100%;
+    height: 36px;
+  }
+
+  .layer-connector svg {
+    display: block;
+    width: 100%;
+    height: 36px;
+    overflow: visible;
+  }
+
+  .connector-track {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .data-impulse {
+    fill: var(--color-brand-500);
+    filter: drop-shadow(0 0 5px var(--color-brand-400));
+    animation: stack-impulse 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .data-impulse-b {
+    animation-delay: -1.3s;
+  }
+
+  .technology-detail {
+    display: grid;
+    min-height: 155px;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    margin-top: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--surface-subtle);
+  }
+
+  .detail-signal {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-brand-500) 12%, transparent);
+  }
+
+  .detail-signal span {
+    width: 7px;
+    height: 7px;
+    border-radius: inherit;
+    background: var(--color-brand-500);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-brand-500) 12%, transparent);
+    animation: status-pulse 2.8s ease-in-out infinite;
+  }
+
+  .technology-detail h3 {
+    margin-top: 0.35rem;
+    font-size: 1.5rem;
+  }
+
+  .technology-detail p:last-child {
+    max-width: 720px;
+    margin-top: 0.55rem;
+  }
+
+  .protocol-section {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .protocol-grid {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--line);
+  }
+
+  .protocol-card {
+    display: grid;
+    min-height: 180px;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-content: start;
+    padding: 1.5rem;
+    background: var(--surface);
+  }
+
+  .protocol-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--surface-subtle);
+    color: var(--color-brand-500);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .protocol-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .protocol-card p {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .payment-panel {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .payment-copy {
+    align-self: center;
+  }
+
+  .payment-steps {
+    display: grid;
+    gap: 0.8rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .payment-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--muted);
+  }
+
+  .payment-steps span {
+    color: var(--color-brand-500);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .payment-diagram {
+    align-self: center;
+  }
+
+  .payment-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 760 / 330;
+  }
+
+  .payment-track {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+
+  .payment-signal {
+    fill: none;
+    stroke: var(--color-brand-500);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 2 24;
+    animation: payment-flow 2.2s linear infinite;
+    filter: drop-shadow(0 0 4px var(--color-brand-400));
+  }
+
+  .payment-response {
+    animation-direction: reverse;
+  }
+
+  .diagram-node > rect:first-child,
+  .protocol-core rect {
+    fill: var(--surface);
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+
+  .node-screen {
+    fill: var(--surface-subtle);
+    stroke: var(--line);
+  }
+
+  .node-line {
+    fill: none;
+    stroke: var(--muted);
+    stroke-linecap: round;
+    stroke-width: 4;
+    opacity: 0.55;
+  }
+
+  .diagram-node text,
+  .protocol-subtitle,
+  .flow-label {
+    fill: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .terminal-value,
+  .protocol-core text:first-of-type {
+    fill: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .keypad circle {
+    fill: var(--line);
+  }
+
+  .status-pulse {
+    fill: var(--color-brand-500);
+    animation: svg-status-pulse 2.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .protocol-core rect {
+    stroke: var(--color-brand-500);
+  }
+
+  .protocol-subtitle {
+    font-size: 9px;
+  }
+
+  .flow-label {
+    fill: var(--color-brand-500);
+    font-size: 10px;
+  }
+
+  @keyframes stack-impulse {
+    0% {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    18% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(34px);
+    }
+  }
+
+  @keyframes status-pulse {
+    0%,
+    100% {
+      transform: scale(0.82);
+      opacity: 0.65;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes payment-flow {
+    to {
+      stroke-dashoffset: -52;
+    }
+  }
+
+  @keyframes svg-status-pulse {
+    0%,
+    100% {
+      transform: scale(0.8);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1.25);
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .stack-intro,
+    .protocol-heading {
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+    }
+
+    .stack-layer {
+      grid-template-columns: minmax(190px, 0.45fr) minmax(0, 1.55fr);
+      align-items: center;
+    }
+
+    .protocol-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .technology-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .protocol-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .payment-panel {
+      grid-template-columns: minmax(300px, 0.75fr) minmax(0, 1.25fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .technology-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .technology-detail {
+      grid-template-columns: 1fr;
+    }
+
+    .protocol-card {
+      min-height: auto;
+      grid-template-columns: 1fr;
+    }
+
+    .payment-diagram {
+      margin-inline: -0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .data-impulse,
+    .detail-signal span,
+    .payment-signal,
+    .status-pulse {
+      animation: none;
+    }
+
+    .data-impulse-b {
+      display: none;
+    }
+  }
+</style>

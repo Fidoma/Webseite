@@ -2,7 +2,8 @@
 import ArchitectureDiagram from '~/components/ArchitectureDiagram.astro';
 import ContactCTA from '~/components/ContactCTA.astro';
 import ServiceGrid from '~/components/ServiceGrid.astro';
-import { copy, pathFor, projectOverview, technologyGroups, type Route } from '~/data/site';
+import TechnologyStack from '~/components/TechnologyStack.astro';
+import { copy, pathFor, projectOverview, type Route } from '~/data/site';
 interface Props {
   route: Route;
 }
@@ -190,25 +191,8 @@ const headings = {
       )}
       {kind === 'technologies' && (
         <section class="section">
-          <div class="shell grid gap-5 md:grid-cols-2">
-            {technologyGroups.map((group, index) => (
-              <article class="surface rounded-xl p-7">
-                <div class="flex items-center justify-between">
-                  <span class="kicker">0{index + 1}</span>
-                  <span class="font-mono text-xs text-[var(--muted)]">{group.label}</span>
-                </div>
-                <div class="mt-12 flex flex-wrap gap-3">
-                  {group.items.map((item) => (
-                    <span
-                      class="rounded-lg border bg-[var(--surface-subtle)] px-4 py-2 font-mono text-sm"
-                      style="border-color:var(--line)"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+          <div class="shell">
+            <TechnologyStack {locale} />
           </div>
         </section>
       )}
